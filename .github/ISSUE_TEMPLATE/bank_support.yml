@@ -1,4 +1,4 @@
-name: 🏦 Banka desteği / bildirim örneği
+name: Banka desteği / bildirim örneği
 description: Bankanın bildirimleri tanınmıyor veya yanlış okunuyor
 title: "[Banka] "
 labels: ["parser", "bank-support"]

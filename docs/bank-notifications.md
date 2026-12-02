@@ -16,7 +16,7 @@ Gerçek metin parçalarının tek kamuya açık kaynağı, müşterilerin şikay
 | Bazı bankaların (ör. QNB) bildiriminde işyeri adı yok                       | **İşyeri boş olabilir.** Onay Kutusu "İşyeri bilinmiyor" ile göstermeli                       |
 | `İşlem size ait değilse ... arayın` / `KAPAT <son 4> yazıp ...'ye gönderin` | Bildirim sonundaki güvenlik kuyruğu atılmalı. İçindeki son 4 hane kart eşlemeye yardımcı olur |
 
-> ⚠️ Bunlar ikincil kaynaklardan derlendi, **doğrulanmış şablonlar değil.** Kesin formatlar gerçek bildirimlerle (proje sahibinin kendi telefonu ve topluluk katkıları) doğrulanacak.
+> Not: Bunlar ikincil kaynaklardan derlendi, doğrulanmış şablonlar değil. Kesin formatlar gerçek bildirimlerle (proje sahibinin kendi telefonu ve topluluk katkıları) doğrulanacak.
 
 ## Strateji: üç katmanlı ayrıştırıcı
 
@@ -72,19 +72,19 @@ Aynı **(tutar, kart son 4 veya banka)** ±3 dakika içinde ikinci kez gelirse (
 
 | Banka | Paket adı (doğrulanacak) | Durum |
 |---|---|---|
-| Garanti BBVA | `com.garanti.cepsubesi` | ⏳ örnek bekleniyor |
-| İş Bankası (İşCep) | `com.pozitron.iscep` | ⏳ |
-| Akbank | `com.akbank.android.apps.akbank_direkt` | ⏳ |
-| Yapı Kredi | `com.ykb.android` | ⏳ |
-| Ziraat Bankası | `com.ziraat.ziraatmobil` | ⏳ |
-| Enpara | `finansbank.enpara` | ⏳ |
-| QNB | `com.finansbank.mobile.cepsube` | ⏳ |
-| VakıfBank | `com.vakifbank.mobile` | ⏳ |
-| Halkbank | `com.tmobtech.halkbank` | ⏳ |
-| DenizBank | `com.denizbank.mobildeniz` | ⏳ |
-| TEB | `com.teb` | ⏳ |
-| ING | `com.ingbanktr.ingmobil` | ⏳ |
-| Papara | `com.mobillium.papara` | ⏳ |
+| Garanti BBVA | `com.garanti.cepsubesi` | doğrulanmadı |
+| İş Bankası (İşCep) | `com.pozitron.iscep` | doğrulanmadı |
+| Akbank | `com.akbank.android.apps.akbank_direkt` | doğrulanmadı |
+| Yapı Kredi | `com.ykb.android` | doğrulanmadı |
+| Ziraat Bankası | `com.ziraat.ziraatmobil` | doğrulanmadı |
+| Enpara | `finansbank.enpara` | doğrulanmadı |
+| QNB | `com.finansbank.mobile.cepsube` | doğrulanmadı |
+| VakıfBank | `com.vakifbank.mobile` | doğrulanmadı |
+| Halkbank | `com.tmobtech.halkbank` | doğrulanmadı |
+| DenizBank | `com.denizbank.mobildeniz` | doğrulanmadı |
+| TEB | `com.teb` | doğrulanmadı |
+| ING | `com.ingbanktr.ingmobil` | doğrulanmadı |
+| Papara | `com.mobillium.papara` | doğrulanmadı |
 
 **SMS:** Varsayılan SMS uygulamasının bildirimi de dinlenir (`com.google.android.apps.messaging`, `com.samsung.android.messaging` vb.). Bildirim başlığı gönderici adıdır (ör. `GARANTiBBVA`) ve bankayı tanımak için kullanılır. Bu yöntemle `READ_SMS` izni gerekmez.
 

@@ -1,4 +1,4 @@
-name: 🐞 Hata bildirimi
+name: Hata bildirimi
 description: Bir şey beklendiği gibi çalışmıyor
 labels: ["bug"]
 body:

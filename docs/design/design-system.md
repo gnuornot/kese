@@ -3,13 +3,11 @@
 > Durum: **kesinleşti, A · Sakin Defter seçildi** (29 Kasım 2026).
 > Maketler: [mockups.html](mockups.html), tarayıcıda aç. Logo seçenekleri: [../brand/logo-options.html](../brand/logo-options.html)
 
-Bu öneriler Claude ve OpenAI Codex'in ayrı ayrı ürettiği tasarım fikirlerinin birleşimidir.
-
 ## Görsel yönler
 
 | Yön | Kime | Zemin / Metin / Vurgu | Yazı tipi | Köşe | Yoğunluk |
 |---|---|---|---|---|---|
-| **A · Sakin Defter** ✅ *seçildi* | Geniş kitle | `#F7F8F4` / `#1C2622` / `#245C49` | Roboto | 16 dp | Orta |
+| **A · Sakin Defter** (seçildi) | Geniş kitle | `#F7F8F4` / `#1C2622` / `#245C49` | Roboto | 16 dp | Orta |
 | **B · Hesap Cetveli** | Çok hesap/kart yönetenler | `#F4F6FA` / `#172033` / `#304FB0` | Inter | 8 dp | Yüksek |
 | **C · Açık Sayfa** | Yeni başlayanlar, okunabilirlik önceliği olanlar | `#FFF8F0` / `#30251E` / `#8A442C` | Atkinson Hyperlegible | 20 dp | Düşük |
 

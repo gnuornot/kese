@@ -28,8 +28,8 @@ Thumbs.db
 # Logs
 *.log
 
-# Claude Code local settings
-.claude/settings.local.json
+# Yerel araç ayarları
+.claude/
 
 # Gerçek (maskelenmemiş) bildirim örnekleri asla repoya girmesin
 **/samples/private/
