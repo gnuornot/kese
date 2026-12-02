@@ -28,9 +28,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import app.kese.core.designsystem.KeseTheme
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import app.kese.feature.accounts.AccountsScreen
+import app.kese.feature.accounts.AccountsViewModel
+import app.kese.feature.daily.DailyScreen
+import app.kese.feature.daily.DailyViewModel
+import app.kese.feature.entry.EntryViewModel
+import app.kese.feature.entry.QuickAddSheet
 
 enum class Tab(val label: String, val icon: ImageVector) {
     Daily("Günlük", Icons.Filled.DateRange),
@@ -42,13 +48,21 @@ enum class Tab(val label: String, val icon: ImageVector) {
 @Composable
 fun KeseApp(pendingCount: Int = 0) {
     var current by rememberSaveable { mutableStateOf(Tab.Daily) }
+    var showQuickAdd by rememberSaveable { mutableStateOf(false) }
+
+    val dailyVm: DailyViewModel = viewModel(factory = keseViewModelFactory { DailyViewModel(it) })
+    val entryVm: EntryViewModel = viewModel(factory = keseViewModelFactory { EntryViewModel(it) })
+    val accountsVm: AccountsViewModel = viewModel(factory = keseViewModelFactory { AccountsViewModel(it) })
+
+    val dailyState by dailyVm.uiState.collectAsStateWithLifecycle()
+    val selectedDate by dailyVm.date.collectAsStateWithLifecycle()
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
             if (current == Tab.Daily) {
                 ExtendedFloatingActionButton(
-                    onClick = { /* v0.1: hızlı ekleme paneli */ },
+                    onClick = { showQuickAdd = true },
                     icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                     text = { Text("İşlem") },
                     containerColor = MaterialTheme.colorScheme.primary,
@@ -77,29 +91,36 @@ fun KeseApp(pendingCount: Int = 0) {
             }
         },
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-            PlaceholderScreen(current)
+        val contentModifier = Modifier.fillMaxSize().padding(padding)
+        when (current) {
+            Tab.Daily -> DailyScreen(
+                state = dailyState,
+                onPreviousDay = dailyVm::previousDay,
+                onNextDay = dailyVm::nextDay,
+                onToday = dailyVm::goToToday,
+                onDelete = dailyVm::delete,
+                modifier = contentModifier,
+            )
+            Tab.Accounts -> {
+                val accounts by accountsVm.accounts.collectAsStateWithLifecycle()
+                AccountsScreen(accounts = accounts, onAddAccount = accountsVm::addAccount, modifier = contentModifier)
+            }
+            Tab.Inbox -> PlaceholderScreen("Onay Kutusu", "Banka bildirimlerinden otomatik yakalama v0.2'de geliyor.", contentModifier)
+            Tab.Plan -> PlaceholderScreen("Plan", "Bütçe, istatistik ve abonelikler v0.4'te geliyor.", contentModifier)
         }
     }
-}
 
-@Composable
-private fun PlaceholderScreen(tab: Tab) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(tab.label, style = MaterialTheme.typography.headlineSmall)
-        Text(
-            "Yapım aşamasında",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    if (showQuickAdd) {
+        QuickAddSheet(date = selectedDate, viewModel = entryVm, onDismiss = { showQuickAdd = false })
     }
 }
 
-@Preview(showBackground = true)
 @Composable
-private fun KeseAppPreview() {
-    KeseTheme { KeseApp(pendingCount = 3) }
+private fun PlaceholderScreen(title: String, message: String, modifier: Modifier = Modifier) {
+    Box(modifier.padding(32.dp), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.headlineSmall)
+            Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
 }

@@ -18,4 +18,5 @@ rootProject.name = "kese"
 
 include(":app")
 include(":core:designsystem")
+include(":core:data")
 include(":parser")

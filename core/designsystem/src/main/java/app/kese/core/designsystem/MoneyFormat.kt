@@ -13,7 +13,7 @@ object MoneyFormat {
             maximumFractionDigits = 2
         }
         val body = nf.format(kotlin.math.abs(amountMinor) / 100.0) + " ₺"
-        if (!signed) return body
+        if (!signed || amountMinor == 0L) return body
         return (if (isIncome) "+" else "−") + body
     }
 }

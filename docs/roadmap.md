@@ -1,11 +1,12 @@
 # Yol Haritası
 
 ## v0.1 — Temel para yöneticisi
-- [ ] Hesaplar: nakit, banka, kredi kartı
-- [ ] Gelir / gider / transfer, kategoriler
-- [ ] Günlük, takvim ve aylık görünüm
-- [ ] Hızlı işlem ekleme
-- [ ] Açık / koyu tema
+- [x] Hesaplar: nakit, banka, kredi kartı (bakiye hesabı dahil)
+- [x] Gelir / gider / transfer, varsayılan kategoriler
+- [x] Günlük görünüm (gün gezinme, toplamlar, liste, silme)
+- [ ] Takvim ve aylık görünüm
+- [x] Hızlı işlem ekleme (alt panel + sayı klavyesi)
+- [x] Açık / koyu tema
 
 ## v0.2 — Otomatik yakalama
 - [ ] Bildirim izni onboarding'i (Play açıklama kurallarına uygun)
