@@ -110,14 +110,22 @@ fun KeseApp(openInboxRequest: Boolean = false, onInboxOpened: () -> Unit = {}) {
     ) { padding ->
         val contentModifier = Modifier.fillMaxSize().padding(padding)
         when (current) {
-            Tab.Daily -> DailyScreen(
-                state = dailyState,
-                onPreviousDay = dailyVm::previousDay,
-                onNextDay = dailyVm::nextDay,
-                onToday = dailyVm::goToToday,
-                onDelete = dailyVm::delete,
-                modifier = contentModifier,
-            )
+            Tab.Daily -> {
+                val mode by dailyVm.mode.collectAsStateWithLifecycle()
+                val monthState by dailyVm.monthState.collectAsStateWithLifecycle()
+                DailyScreen(
+                    mode = mode,
+                    dayState = dailyState,
+                    monthState = monthState,
+                    onModeChange = dailyVm::setMode,
+                    onPrevious = dailyVm::previous,
+                    onNext = dailyVm::next,
+                    onToday = dailyVm::goToToday,
+                    onOpenDay = dailyVm::openDay,
+                    onDelete = dailyVm::delete,
+                    modifier = contentModifier,
+                )
+            }
             Tab.Accounts -> {
                 val accounts by accountsVm.accounts.collectAsStateWithLifecycle()
                 AccountsScreen(accounts = accounts, onAddAccount = accountsVm::addAccount, modifier = contentModifier)

@@ -16,4 +16,10 @@ object MoneyFormat {
         if (!signed || amountMinor == 0L) return body
         return (if (isIncome) "+" else "−") + body
     }
+
+    /** Takvim hücresi gibi dar yerler için kuruşsuz: 125050 → "1.250", 99 → "1" (yukarı yuvarlar). */
+    fun formatCompact(amountMinor: Long): String {
+        val lira = (kotlin.math.abs(amountMinor) + 99) / 100
+        return NumberFormat.getIntegerInstance(TR).format(lira)
+    }
 }

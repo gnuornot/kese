@@ -4,7 +4,7 @@
 - [x] Hesaplar: nakit, banka, kredi kartı (bakiye hesabı dahil)
 - [x] Gelir / gider / transfer, varsayılan kategoriler
 - [x] Günlük görünüm (gün gezinme, toplamlar, liste, silme)
-- [ ] Takvim ve aylık görünüm
+- [x] Takvim ve aylık görünüm
 - [x] Hızlı işlem ekleme (alt panel + sayı klavyesi)
 - [x] Açık / koyu tema
 

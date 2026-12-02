@@ -11,12 +11,12 @@ Proje erken aşamada (v0.2). Elle gelir/gider/transfer girme, hesaplar ve bildir
 ## Neler var
 
 - Nakit, banka ve kredi kartı hesapları; gelir, gider ve transfer
-- Günlük görünüm, hızlı ekleme paneli
+- Gün, takvim ve ay görünümleri, hızlı ekleme paneli
 - Banka bildirimlerinden otomatik yakalama ve Onay Kutusu (onaylanmayan işlem bakiyeye girmez)
 - Aynı harcamanın iki kez gelmesine karşı tekrar kontrolü
 - Bir kez "Migros → Market" dersen sonrakiler kendiliğinden Market olarak gelir; kartın son 4 hanesi de hesapla eşleşir
 
-Sırada takvim/aylık görünüm, bütçe, abonelik tespiti ve kredi kartı taksit takibi var. Ayrıntı: [docs/roadmap.md](docs/roadmap.md)
+Sırada bütçe, abonelik tespiti ve kredi kartı taksit takibi var. Ayrıntı: [docs/roadmap.md](docs/roadmap.md)
 
 ## Gizlilik
 
