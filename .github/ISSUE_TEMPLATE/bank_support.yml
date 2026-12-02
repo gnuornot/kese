@@ -1,0 +1,52 @@
+name: 🏦 Banka desteği / bildirim örneği
+description: Bankanın bildirimleri tanınmıyor veya yanlış okunuyor
+title: "[Banka] "
+labels: ["parser", "bank-support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler! Lütfen paylaşmadan önce **adını, kart numaranı, IBAN'ını, bakiye ve limitini maskele**.
+        Tutarı, işyeri adını, tarih/saat biçimini ve noktalama işaretlerini olduğu gibi bırak.
+        Örnek: `1234 ile biten kartınızla 29/11/2026 14:10'da TRENDYOL'dan 899,90 TL harcama yapıldı.`
+  - type: input
+    id: bank
+    attributes:
+      label: Banka
+      placeholder: Örn. Garanti BBVA
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Bildirim kaynağı
+      options:
+        - Banka uygulaması (push bildirimi)
+        - SMS
+        - İkisi de
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Banka uygulamasının paket adı (biliyorsan)
+      description: Play Store bağlantısındaki `id=` sonrası. Örn. com.garanti.cepsubesi
+  - type: textarea
+    id: samples
+    attributes:
+      label: Maskelenmiş bildirim örnekleri
+      description: Her örneğin başına türünü yaz (harcama, iade, gelen havale, taksitli, yurt dışı, nakit avans...). Başlık ve metni ayrı satırlarda ver.
+      render: text
+      placeholder: |
+        [harcama]
+        Başlık: Garanti BBVA
+        Metin: ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: masked
+    attributes:
+      label: Onay
+      options:
+        - label: Kişisel bilgileri (ad, kart no, IBAN, bakiye) maskeledim.
+          required: true

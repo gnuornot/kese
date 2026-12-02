@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kese — Tasarım Önerileri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Yön A: Sakin Defter ---------- */
+  [data-dir="a"] {
+    --bg:#F7F8F4; --surface:#FFFFFF; --surface2:#EEF1EA; --text:#1C2622; --muted:#5B6862;
+    --accent:#245C49; --on-accent:#FFFFFF; --accent-soft:#DCEAE3; --line:#E1E6DF;
+    --income:#1E7A4C; --warn:#B3261E; --pending:#8A5A00; --pending-soft:#FBF0D9;
+    --r:16px; --font:'Roboto',system-ui,sans-serif; --fs:14px; --amount:28px; --row:56px; --gap:12px;
+  }
+  [data-dir="a"][data-mode="dark"] {
+    --bg:#121614; --surface:#1C2320; --surface2:#242C28; --text:#E5EDE7; --muted:#9AA8A1;
+    --accent:#7FC4A6; --on-accent:#0D2A1F; --accent-soft:#23392F; --line:#2C3531;
+    --income:#7FD3A4; --warn:#F2B8B5; --pending:#F0C46B; --pending-soft:#3A3020;
+  }
+  /* ---------- Yön B: Hesap Cetveli ---------- */
+  [data-dir="b"] {
+    --bg:#F4F6FA; --surface:#FFFFFF; --surface2:#E9EDF5; --text:#172033; --muted:#5A6478;
+    --accent:#304FB0; --on-accent:#FFFFFF; --accent-soft:#DFE5F7; --line:#DCE1EB;
+    --income:#13795B; --warn:#B3261E; --pending:#8A5A00; --pending-soft:#FBF0D9;
+    --r:8px; --font:'Inter',system-ui,sans-serif; --fs:13px; --amount:24px; --row:46px; --gap:8px;
+  }
+  [data-dir="b"][data-mode="dark"] {
+    --bg:#10141C; --surface:#181E2A; --surface2:#212938; --text:#E3E8F2; --muted:#98A2B6;
+    --accent:#9DB2FF; --on-accent:#0E1A44; --accent-soft:#233056; --line:#283142;
+    --income:#6FD4AE; --warn:#F2B8B5; --pending:#F0C46B; --pending-soft:#3A3020;
+  }
+  /* ---------- Yön C: Açık Sayfa ---------- */
+  [data-dir="c"] {
+    --bg:#FFF8F0; --surface:#FFFFFF; --surface2:#F6ECE1; --text:#30251E; --muted:#6D5D52;
+    --accent:#8A442C; --on-accent:#FFFFFF; --accent-soft:#F4DFD4; --line:#EADDD0;
+    --income:#2E7D4F; --warn:#B3261E; --pending:#8A5A00; --pending-soft:#FBF0D9;
+    --r:20px; --font:'Atkinson Hyperlegible',system-ui,sans-serif; --fs:16px; --amount:32px; --row:64px; --gap:16px;
+  }
+  [data-dir="c"][data-mode="dark"] {
+    --bg:#17120F; --surface:#221B17; --surface2:#2D2420; --text:#F1E6DD; --muted:#B5A497;
+    --accent:#F0A98C; --on-accent:#3D1607; --accent-soft:#45291E; --line:#3A2F29;
+    --income:#86D3A2; --warn:#F2B8B5; --pending:#F0C46B; --pending-soft:#3A3020;
+  }
+
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#E8E8E4; color:#222; }
+  header.page { padding:28px 32px 8px; max-width:1700px; margin:0 auto; }
+  header.page h1 { margin:0 0 6px; font-size:24px; }
+  header.page p { margin:0; color:#555; max-width:900px; line-height:1.5; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; padding:16px 32px; max-width:1700px; margin:0 auto; align-items:center; }
+  .controls button { font:inherit; border:1px solid #bbb; background:#fff; padding:8px 14px; border-radius:999px; cursor:pointer; }
+  .controls button.on { background:#222; color:#fff; border-color:#222; }
+  .controls .sep { width:1px; height:24px; background:#bbb; margin:0 6px; }
+  .dirinfo { max-width:1700px; margin:0 auto; padding:0 32px 8px; color:#444; font-size:14px; }
+  .stage { display:flex; gap:28px; overflow-x:auto; padding:16px 32px 40px; max-width:1700px; margin:0 auto; }
+  .shot { flex:0 0 auto; }
+  .shot h3 { margin:0 0 10px; font-size:14px; color:#333; font-weight:600; }
+
+  /* ---------- Telefon ---------- */
+  .phone { width:320px; height:680px; border-radius:36px; background:var(--bg); color:var(--text);
+    font-family:var(--font); font-size:var(--fs); position:relative; overflow:hidden;
+    box-shadow:0 0 0 10px #1b1b1b, 0 20px 40px rgba(0,0,0,.25); display:flex; flex-direction:column; }
+  .status { height:28px; display:flex; justify-content:space-between; align-items:center; padding:0 22px; font-size:12px; color:var(--muted); flex:0 0 auto; }
+  .appbar { display:flex; align-items:center; justify-content:space-between; padding:6px 16px 10px; flex:0 0 auto; }
+  .appbar h2 { margin:0; font-size:calc(var(--fs) + 8px); font-weight:700; }
+  .appbar .sub { font-size:calc(var(--fs) - 2px); color:var(--muted); }
+  .icon-btn { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; color:var(--muted); }
+  .content { flex:1 1 auto; overflow:hidden; padding:0 16px; display:flex; flex-direction:column; gap:var(--gap); }
+  .seg { display:flex; background:var(--surface2); border-radius:999px; padding:3px; }
+  .seg span { flex:1; text-align:center; padding:6px 0; border-radius:999px; font-size:calc(var(--fs) - 1px); color:var(--muted); }
+  .seg span.on { background:var(--surface); color:var(--text); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .totals { display:flex; gap:10px; }
+  .totals div { flex:1; background:var(--surface); border-radius:var(--r); padding:10px 12px; border:1px solid var(--line); }
+  .totals small { display:block; color:var(--muted); font-size:calc(var(--fs) - 2px); }
+  .totals b { font-size:calc(var(--fs) + 4px); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .inc { color:var(--income); }
+  .pill-row { display:flex; align-items:center; gap:10px; background:var(--pending-soft); color:var(--pending);
+    border-radius:var(--r); padding:10px 12px; font-weight:600; font-size:calc(var(--fs) - 1px); }
+  .pill-row .chev { margin-left:auto; }
+  .warn-row { display:flex; align-items:center; gap:10px; border:1px solid var(--line); background:var(--surface);
+    border-radius:var(--r); padding:10px 12px; font-size:calc(var(--fs) - 1px); }
+  .bar { height:6px; background:var(--surface2); border-radius:99px; overflow:hidden; margin-top:6px; }
+  .bar i { display:block; height:100%; background:var(--accent); border-radius:99px; }
+  .bar i.hot { background:var(--warn); }
+  .list { background:var(--surface); border-radius:var(--r); border:1px solid var(--line); overflow:hidden; }
+  .list-h { font-size:calc(var(--fs) - 2px); color:var(--muted); padding:0 4px; display:flex; justify-content:space-between; }
+  .row { display:flex; align-items:center; gap:12px; min-height:var(--row); padding:6px 12px; border-top:1px solid var(--line); }
+  .row:first-child { border-top:0; }
+  .av { width:34px; height:34px; border-radius:calc(var(--r) * .6); background:var(--accent-soft); color:var(--accent);
+    display:grid; place-items:center; font-weight:700; font-size:13px; flex:0 0 auto; }
+  .row .t { flex:1; min-width:0; }
+  .row .t b { display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row .t small { display:block; color:var(--muted); font-size:calc(var(--fs) - 3px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row .a { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .auto { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:4px; vertical-align:middle; }
+  .fab { position:absolute; right:16px; bottom:84px; background:var(--accent); color:var(--on-accent); border-radius:calc(var(--r) + 2px);
+    padding:14px 18px; font-weight:700; box-shadow:0 6px 16px rgba(0,0,0,.2); display:flex; gap:6px; align-items:center; }
+  nav.bottom { flex:0 0 auto; height:68px; display:flex; background:var(--surface); border-top:1px solid var(--line); }
+  nav.bottom a { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; color:var(--muted); position:relative; }
+  nav.bottom a.on { color:var(--text); font-weight:600; }
+  nav.bottom a.on .ic { background:var(--accent-soft); color:var(--accent); }
+  nav.bottom .ic { width:52px; height:28px; border-radius:99px; display:grid; place-items:center; }
+  .badge { position:absolute; top:8px; left:50%; margin-left:8px; background:var(--warn); color:#fff; font-size:10px; font-weight:700; border-radius:99px; padding:1px 5px; }
+  svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* Onay kartı */
+  .pcard { background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .pcard .top { display:flex; align-items:center; gap:10px; }
+  .pcard .top .t { flex:1; }
+  .pcard .top .t b { display:block; font-size:calc(var(--fs) + 1px); }
+  .pcard .top .t small { color:var(--muted); font-size:calc(var(--fs) - 3px); }
+  .pcard .a { font-weight:700; font-size:calc(var(--fs) + 2px); font-variant-numeric:tabular-nums; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { font-size:calc(var(--fs) - 3px); padding:4px 8px; border-radius:99px; background:var(--surface2); color:var(--muted); }
+  .chip.sug { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .chip.need { background:var(--pending-soft); color:var(--pending); font-weight:600; }
+  .actions { display:flex; gap:8px; }
+  .btn { flex:1; text-align:center; padding:9px 0; border-radius:calc(var(--r) * .7); font-weight:600; font-size:calc(var(--fs) - 1px); }
+  .btn.pri { background:var(--accent); color:var(--on-accent); }
+  .btn.sec { background:var(--surface2); color:var(--text); }
+  .btn.ghost { color:var(--muted); flex:0 0 auto; padding:9px 10px; }
+  .swipe-hint { font-size:calc(var(--fs) - 3px); color:var(--muted); text-align:center; }
+  .remember { font-size:calc(var(--fs) - 2px); background:var(--accent-soft); color:var(--accent); border-radius:calc(var(--r) * .7); padding:8px 10px; display:flex; gap:8px; align-items:center; }
+  .box { width:16px; height:16px; border-radius:4px; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-size:11px; flex:0 0 auto; }
+
+  /* Hızlı ekleme sheet */
+  .scrim { position:absolute; inset:0; background:rgba(0,0,0,.35); }
+  .sheet { position:absolute; left:0; right:0; bottom:0; background:var(--surface); border-radius:calc(var(--r) + 8px) calc(var(--r) + 8px) 0 0; padding:10px 16px 16px; display:flex; flex-direction:column; gap:10px; }
+  .grab { width:36px; height:4px; background:var(--line); border-radius:99px; margin:0 auto 4px; }
+  .big { font-size:var(--amount); font-weight:700; text-align:center; font-variant-numeric:tabular-nums; padding:4px 0; }
+  .big .cur { color:var(--muted); font-weight:400; }
+  .fields { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  .keys { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .keys span { background:var(--surface2); border-radius:calc(var(--r) * .6); text-align:center; padding:11px 0; font-size:calc(var(--fs) + 4px); font-weight:500; }
+  .save { background:var(--accent); color:var(--on-accent); text-align:center; padding:13px; border-radius:calc(var(--r) * .8); font-weight:700; }
+
+  /* Plan */
+  .bud { background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:12px; }
+  .bud .h { display:flex; justify-content:space-between; font-weight:600; }
+  .bud small { color:var(--muted); font-size:calc(var(--fs) - 3px); }
+  .ring-wrap { display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:12px; }
+  .ring { width:74px; height:74px; border-radius:50%; background:conic-gradient(var(--accent) 0 68%, var(--surface2) 68% 100%); display:grid; place-items:center; flex:0 0 auto; }
+  .ring::after { content:'%68'; width:56px; height:56px; border-radius:50%; background:var(--surface); display:grid; place-items:center; font-weight:700; font-size:14px; }
+
+  /* Onboarding */
+  .ob { flex:1; padding:12px 22px 22px; display:flex; flex-direction:column; gap:14px; }
+  .ob .hero { width:72px; height:72px; border-radius:calc(var(--r) + 4px); background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; margin-top:18px; }
+  .ob .hero svg { width:36px; height:36px; }
+  .ob h2 { margin:0; font-size:calc(var(--fs) + 8px); line-height:1.25; }
+  .ob p { margin:0; color:var(--muted); line-height:1.5; font-size:calc(var(--fs) - 1px); }
+  .ob ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .ob li { display:flex; gap:10px; align-items:flex-start; font-size:calc(var(--fs) - 1px); line-height:1.4; }
+  .ob li .ok { width:20px; height:20px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; flex:0 0 auto; font-size:12px; font-weight:700; }
+  .ob .spacer { flex:1; }
+  .ob .later { text-align:center; color:var(--muted); font-weight:600; padding:6px; }
+  .note { max-width:1700px; margin:0 auto; padding:0 32px 40px; color:#444; font-size:14px; line-height:1.6; }
+  .note code { background:#fff; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Kese — tasarım önerileri</h1>
+  <p>Üç görsel yön, aynı beş ekran. Üstteki düğmelerle yön ve açık/koyu mod arasında geçiş yapabilirsin. Bilgi mimarisi ve akışlar her yönde aynı; değişen yalnızca renk, yazı tipi, köşe ve yoğunluk.</p>
+</header>
+<div class="controls">
+  <button data-set-dir="a" class="on">A · Sakin Defter</button>
+  <button data-set-dir="b">B · Hesap Cetveli</button>
+  <button data-set-dir="c">C · Açık Sayfa</button>
+  <span class="sep"></span>
+  <button data-set-mode="light" class="on">Açık</button>
+  <button data-set-mode="dark">Koyu</button>
+</div>
+<div class="dirinfo" id="dirinfo"></div>
+
+<div class="stage" id="stage">
+
+  <!-- 1. Bugün -->
+  <div class="shot"><h3>1 · Günlük (ana ekran)</h3>
+  <div class="phone">
+    <div class="status"><span>14:32</span><span>▲ ● ▮</span></div>
+    <div class="appbar"><div><h2>Bugün</h2><div class="sub">29 Kasım Cumartesi ▾</div></div>
+      <div class="icon-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+    </div>
+    <div class="content">
+      <div class="seg"><span class="on">Gün</span><span>Takvim</span><span>Ay</span></div>
+      <div class="totals"><div><small>Gelir</small><b class="inc">+1.250,00 ₺</b></div><div><small>Gider</small><b>−2.010,49 ₺</b></div></div>
+      <div class="pill-row"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>3 işlem onay bekliyor<span class="chev">›</span></div>
+      <div class="warn-row"><div style="flex:1">Market bütçesinin <b>%90</b>'ı kullanıldı<div class="bar"><i class="hot" style="width:90%"></i></div></div></div>
+      <div class="list-h"><span>İşlemler</span><span>5</span></div>
+      <div class="list">
+        <div class="row"><div class="av">Sh</div><div class="t"><b>Shell</b><small><span class="auto"></span>Akaryakıt · Bonus ••4321 · 13:05</small></div><div class="a">−1.400,00 ₺</div></div>
+        <div class="row"><div class="av">Mi</div><div class="t"><b>Migros</b><small><span class="auto"></span>Market · Bonus ••4321 · 11:48</small></div><div class="a">−245,50 ₺</div></div>
+        <div class="row"><div class="av">Ha</div><div class="t"><b>Gelen havale</b><small><span class="auto"></span>Diğer gelir · Vadesiz · 10:20</small></div><div class="a inc">+1.250,00 ₺</div></div>
+        <div class="row"><div class="av">Ne</div><div class="t"><b>Netflix</b><small><span class="auto"></span>Abonelik · Axess ••8810 · 09:00</small></div><div class="a">−229,99 ₺</div></div>
+        <div class="row"><div class="av">Si</div><div class="t"><b>Simit</b><small>Yemek · Nakit · 08:15</small></div><div class="a">−135,00 ₺</div></div>
+      </div>
+    </div>
+    <div class="fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>İşlem</div>
+    <nav class="bottom">
+      <a class="on"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Günlük</a>
+      <a><span class="badge">3</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></span>Onay</a>
+      <a><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Hesaplar</a>
+      <a><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Plan</a>
+    </nav>
+  </div></div>
+
+  <!-- 2. Onay Kutusu -->
+  <div class="shot"><h3>2 · Onay Kutusu</h3>
+  <div class="phone">
+    <div class="status"><span>14:32</span><span>▲ ● ▮</span></div>
+    <div class="appbar"><div><h2>Onay Kutusu</h2><div class="sub">Bankalardan otomatik yakalandı</div></div><div class="btn sec" style="flex:0 0 auto;padding:7px 12px">Tümünü onayla</div></div>
+    <div class="content">
+      <div class="pcard">
+        <div class="top"><div class="av">Tr</div><div class="t"><b>Trendyol</b><small>Garanti BBVA bildirimi · 14:10</small></div><div class="a">−899,90 ₺</div></div>
+        <div class="chips"><span class="chip">Bonus ••4321</span><span class="chip sug">Giyim önerildi</span><span class="chip">3 taksit</span></div>
+        <div class="actions"><div class="btn ghost">Yok say</div><div class="btn sec">Düzenle</div><div class="btn pri">Onayla</div></div>
+      </div>
+      <div class="pcard">
+        <div class="top"><div class="av">Ge</div><div class="t"><b>Getir</b><small>Akbank bildirimi · 12:41</small></div><div class="a">−312,40 ₺</div></div>
+        <div class="chips"><span class="chip">Axess ••8810</span><span class="chip sug">Yemek önerildi</span></div>
+        <div class="remember"><span class="box">✓</span>Getir için bu kategoriyi hatırla</div>
+        <div class="actions"><div class="btn ghost">Yok say</div><div class="btn sec">Düzenle</div><div class="btn pri">Onayla</div></div>
+      </div>
+      <div class="pcard">
+        <div class="top"><div class="av">?</div><div class="t"><b>IYZICO/KITAPYURDU</b><small>Ziraat bildirimi · 09:57</small></div><div class="a">−184,00 ₺</div></div>
+        <div class="chips"><span class="chip need">••5520 tanınmadı</span><span class="chip">Kategori yok</span></div>
+        <div class="actions"><div class="btn ghost">Yok say</div><div class="btn pri">Hesap seç</div></div>
+      </div>
+      <div class="swipe-hint">→ sağa kaydır: onayla · ← sola kaydır: yok say · her ikisinde “Geri al”</div>
+    </div>
+    <nav class="bottom">
+      <a><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Günlük</a>
+      <a class="on"><span class="badge">3</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></span>Onay</a>
+      <a><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Hesaplar</a>
+      <a><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Plan</a>
+    </nav>
+  </div></div>
+
+  <!-- 3. Hızlı ekleme -->
+  <div class="shot"><h3>3 · Hızlı işlem ekleme</h3>
+  <div class="phone">
+    <div class="status"><span>14:32</span><span>▲ ● ▮</span></div>
+    <div class="appbar"><div><h2>Bugün</h2><div class="sub">29 Kasım Cumartesi ▾</div></div></div>
+    <div class="content"><div class="totals"><div><small>Gelir</small><b class="inc">+1.250,00 ₺</b></div><div><small>Gider</small><b>−2.010,49 ₺</b></div></div></div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <div class="seg"><span class="on">Gider</span><span>Gelir</span><span>Transfer</span></div>
+      <div class="big">85,50 <span class="cur">₺</span></div>
+      <div class="fields"><span class="chip sug">Yemek</span><span class="chip">Nakit</span><span class="chip">Bugün</span><span class="chip">+ Not</span></div>
+      <div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>,</span><span>0</span><span>⌫</span></div>
+      <div class="save">Kaydet</div>
+    </div>
+  </div></div>
+
+  <!-- 4. Plan -->
+  <div class="shot"><h3>4 · Plan (bütçe + abonelik)</h3>
+  <div class="phone">
+    <div class="status"><span>14:32</span><span>▲ ● ▮</span></div>
+    <div class="appbar"><div><h2>Plan</h2><div class="sub">Kasım 2026 ▾</div></div></div>
+    <div class="content">
+      <div class="ring-wrap"><div class="ring"></div><div><small style="color:var(--muted)">Aylık bütçe</small><div style="font-weight:700;font-size:calc(var(--fs) + 4px)">13.600 / 20.000 ₺</div><small style="color:var(--muted)">1 gün kaldı · günlük 6.400 ₺ serbest</small></div></div>
+      <div class="bud"><div class="h"><span>Market</span><span>4.500 / 5.000 ₺</span></div><div class="bar"><i class="hot" style="width:90%"></i></div></div>
+      <div class="bud"><div class="h"><span>Yemek</span><span>2.180 / 4.000 ₺</span></div><div class="bar"><i style="width:55%"></i></div></div>
+      <div class="bud"><div class="h"><span>Ulaşım</span><span>3.100 / 4.000 ₺</span></div><div class="bar"><i style="width:77%"></i></div></div>
+      <div class="list-h"><span>Abonelikler · aylık 640 ₺</span><span>Tümü ›</span></div>
+      <div class="list">
+        <div class="row"><div class="av">Ne</div><div class="t"><b>Netflix</b><small>Her ayın 29'u · Axess ••8810</small></div><div class="a">229,99 ₺</div></div>
+        <div class="row"><div class="av">Sp</div><div class="t"><b>Spotify</b><small>Her ayın 3'ü · Bonus ••4321</small></div><div class="a">99,99 ₺</div></div>
+        <div class="row"><div class="av">?</div><div class="t"><b>Google One</b><small><span class="chip need" style="padding:1px 6px">Yeni tespit</span> 3 aydır düzenli</small></div><div class="a">309,99 ₺</div></div>
+      </div>
+    </div>
+    <nav class="bottom">
+      <a><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Günlük</a>
+      <a><span class="badge">3</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></span>Onay</a>
+      <a><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>Hesaplar</a>
+      <a class="on"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>Plan</a>
+    </nav>
+  </div></div>
+
+  <!-- 5. Onboarding -->
+  <div class="shot"><h3>5 · Bildirim izni (ilk açılış)</h3>
+  <div class="phone">
+    <div class="status"><span>14:32</span><span>▲ ● ▮</span></div>
+    <div class="ob">
+      <div class="hero"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+      <h2>Banka harcamalarını otomatik yakalayalım</h2>
+      <p>Bunun için Android'in <b>Bildirim erişimi</b> iznine ihtiyacımız var. Bu izin teknik olarak tüm bildirimleri görmeye olanak verir; Kese yalnızca seçtiğin bankaların bildirimlerini işler.</p>
+      <ul>
+        <li><span class="ok">✓</span><span>Tutar, işyeri, saat ve kartın son 4 hanesi okunur, <b>Onay Kutusu</b>'na taslak düşer.</span></li>
+        <li><span class="ok">✓</span><span>Her şey telefonunda işlenir. Sunucumuz yok, bildirim içeriği cihaz dışına gönderilmez.</span></li>
+        <li><span class="ok">✓</span><span>Şifre/OTP ve diğer uygulamaların bildirimleri kaydedilmez.</span></li>
+        <li><span class="ok">✓</span><span>İzni istediğin an <b>Ayarlar → Bildirim erişimi</b>'nden kapatabilirsin.</span></li>
+      </ul>
+      <div class="spacer"></div>
+      <div class="save">Kabul et ve ayarları aç</div>
+      <div class="later">Şimdi değil, elle başla</div>
+    </div>
+  </div></div>
+
+</div>
+
+<div class="note">
+  <b>Ortak kurallar (her yön için):</b> bekleyen işlemler bakiye ve bütçeye <i>onaylanana kadar</i> katılmaz ·
+  gider ana metin renginde ve <code>−</code> ile, gelir yeşil ve <code>+</code> ile gösterilir, kırmızı yalnızca uyarı içindir ·
+  otomatik yakalanan işlemler küçük bir nokta ile işaretlenir · kaydırma hareketlerinin hepsinin düğme karşılığı vardır ·
+  dokunma alanı en az 48 dp, metin kontrastı en az 4,5:1 · tutarlar <code>1.250,00 ₺</code> biçiminde ve sabit genişlikli rakamlarla.
+</div>
+
+<script>
+  const info = {
+    a: "<b>A · Sakin Defter</b> — yumuşak zemin, belirgin tutarlar, az kart. Geniş kitle için dengeli. Roboto, 16 dp köşe, orta yoğunluk. <i>(Codex ve benim önerim)</i>",
+    b: "<b>B · Hesap Cetveli</b> — ince ayraçlar, sıkı satırlar, tek ekranda daha çok işlem. Çok hesap/kart yönetenler için. Inter, 8 dp köşe, yüksek yoğunluk.",
+    c: "<b>C · Açık Sayfa</b> — büyük yazı, geniş boşluk, sıcak tonlar. İlk kez bütçe tutanlar ve okunabilirlik önceliği olanlar için. Atkinson Hyperlegible, 20 dp köşe, düşük yoğunluk."
+  };
+  const phones = () => document.querySelectorAll('.phone');
+  let dir = 'a', mode = 'light';
+  function apply() {
+    phones().forEach(p => { p.dataset.dir = dir; p.dataset.mode = mode; });
+    document.getElementById('dirinfo').innerHTML = info[dir];
+    document.querySelectorAll('[data-set-dir]').forEach(b => b.classList.toggle('on', b.dataset.setDir === dir));
+    document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.toggle('on', b.dataset.setMode === mode));
+  }
+  document.querySelectorAll('[data-set-dir]').forEach(b => b.onclick = () => { dir = b.dataset.setDir; apply(); });
+  document.querySelectorAll('[data-set-mode]').forEach(b => b.onclick = () => { mode = b.dataset.setMode; apply(); });
+  apply();
+</script>
+</body>
+</html>

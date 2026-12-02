@@ -1,0 +1,27 @@
+name: 🐞 Hata bildirimi
+description: Bir şey beklendiği gibi çalışmıyor
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Ne oldu?
+      description: Ne bekliyordun, ne oldu?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Adımlar
+      placeholder: |
+        1. ...
+        2. ...
+  - type: input
+    id: device
+    attributes:
+      label: Cihaz ve Android sürümü
+      placeholder: Örn. Samsung Galaxy A54, Android 15
+  - type: input
+    id: version
+    attributes:
+      label: Kese sürümü

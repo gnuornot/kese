@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kese logosu (seçenek A). Kaynak: docs/brand/logo-a-kese.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- kulaklar -->
+    <path
+        android:fillColor="@color/kese_cream"
+        android:pathData="M45,37 C41,31 42,25 47,25 C50,25 52,28 54,31 C56,28 58,25 61,25 C66,25 67,31 63,37 Z" />
+    <!-- bağ -->
+    <path
+        android:fillColor="@color/kese_mint"
+        android:pathData="M46,36 H62 A3,3 0 0 1 62,42 H46 A3,3 0 0 1 46,36 Z" />
+    <!-- gövde -->
+    <path
+        android:fillColor="@color/kese_cream"
+        android:pathData="M47,42 C35,48 30,60 31,69 C32,79 42,84 54,84 C66,84 76,79 77,69 C78,60 73,48 61,42 Z" />
+    <!-- bildirim noktası -->
+    <path
+        android:fillColor="@color/kese_green"
+        android:pathData="M64,44 A9,9 0 1 0 82,44 A9,9 0 1 0 64,44 Z" />
+    <path
+        android:fillColor="@color/kese_amber"
+        android:pathData="M66.5,44 A6.5,6.5 0 1 0 79.5,44 A6.5,6.5 0 1 0 66.5,44 Z" />
+</vector>

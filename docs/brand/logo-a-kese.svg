@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <rect width="108" height="108" fill="#245C49"/>
+  <!-- kese kulakları -->
+  <path d="M45 37 C41 31 42 25 47 25 C50 25 52 28 54 31 C56 28 58 25 61 25 C66 25 67 31 63 37 Z" fill="#F7F8F4"/>
+  <!-- bağ -->
+  <rect x="43" y="36" width="22" height="6" rx="3" fill="#DCEAE3"/>
+  <!-- gövde -->
+  <path d="M47 42 C35 48 30 60 31 69 C32 79 42 84 54 84 C66 84 76 79 77 69 C78 60 73 48 61 42 Z" fill="#F7F8F4"/>
+  <!-- bildirim noktası -->
+  <circle cx="73" cy="44" r="9" fill="#245C49"/>
+  <circle cx="73" cy="44" r="6.5" fill="#F0C46B"/>
+</svg>

@@ -1,0 +1,72 @@
+# YAPAY örnekler. Şikayet sitelerinde aktarılan kalıplardan türetildi, gerçek banka şablonu DEĞİL.
+# Amaç: genel Türkçe ayrıştırıcının uç durumlarını kapsamak.
+---
+package: com.garanti.cepsubesi
+title: Garanti BBVA
+text: 1234 ile biten kartınızla 29.11.2026 14:10'da TRENDYOL 899,90 TL tutarında harcama yaptınız.
+expect: type=EXPENSE amount=89990 currency=TRY merchant=TRENDYOL card=1234
+---
+package: com.akbank.android.apps.akbank_direkt
+title: Akbank
+text: Sonu 5678 ile biten kartınızdan MIGROS TIC.A.S. 1234 ISTANBUL'dan 1.250,00 TL harcama yapılmıştır.
+expect: type=EXPENSE amount=125000 currency=TRY merchant=MIGROS card=5678
+---
+package: com.google.android.apps.messaging
+title: BANKA
+text: APPLE.COM/BILL firmasında 1,999.99 TL tutarında harcama yaptınız. İşlem size ait değilse 4440000'ı arayınız.
+expect: type=EXPENSE amount=199999 currency=TRY merchant=APPLE.COM/BILL card=-
+---
+package: com.google.android.apps.messaging
+title: BANKA
+text: 9012 ile biten kartınızla ZARA adına 15.887 TL tutarında harcama yapılmıştır. Size ait değilse KAPAT 9012 yazıp 4402'ye gönderiniz.
+expect: type=EXPENSE amount=1588700 currency=TRY merchant=ZARA card=9012
+---
+package: finansbank.enpara
+title: Enpara.com
+text: Enpara kartınızla 312,40 TL harcama yaptınız.
+expect: type=EXPENSE amount=31240 currency=TRY merchant=- card=-
+---
+package: com.ziraat.ziraatmobil
+title: Ziraat Bankası
+text: 3456 ile biten kartınızdan IYZICO/KITAPYURDU üzerinden 184,00 TL işlem yapıldı.
+expect: type=EXPENSE amount=18400 currency=TRY merchant=KITAPYURDU card=3456
+---
+package: com.ykb.android
+title: Yapı Kredi
+text: 7890 ile biten kartınızla NETFLIX.COM'da 9,99 USD (TL karşılığı 345,12 TL) harcama yapılmıştır.
+expect: type=EXPENSE amount=34512 currency=TRY merchant=NETFLIX.COM card=7890
+---
+package: com.pozitron.iscep
+title: İşCep
+text: 1234 ile biten kartınıza LC WAIKIKI'den 450,00 TL iade yapılmıştır.
+expect: type=REFUND amount=45000 currency=TRY merchant=LC WAIKIKI card=1234
+---
+package: com.pozitron.iscep
+title: İşCep
+text: Hesabınıza AD SOYAD tarafından 2.500,00 TL FAST ile gönderildi.
+expect: type=INCOME amount=250000 currency=TRY merchant=AD SOYAD card=-
+---
+package: com.garanti.cepsubesi
+title: Garanti BBVA
+text: 1234 ile biten kartınızla SHELL 1.400,00 TL harcama yaptınız. Kalan kullanılabilir limitiniz 9.999,99 TL'dir.
+expect: type=EXPENSE amount=140000 currency=TRY merchant=SHELL card=1234
+---
+package: com.garanti.cepsubesi
+title: Garanti BBVA
+text: 1234 ile biten kartınızla MEDIAMARKT 12.000,00 TL tutarında 6 taksitli harcama yaptınız.
+expect: type=EXPENSE amount=1200000 currency=TRY merchant=MEDIAMARKT card=1234 installments=6
+---
+package: com.akbank.android.apps.akbank_direkt
+title: Akbank
+text: Alışveriş işleminiz için doğrulama kodu: 482913. Bu kodu kimseyle paylaşmayınız.
+expect: type=IGNORE
+---
+package: com.ykb.android
+title: Yapı Kredi
+text: Worldcard'ınla market harcamalarına 500 TL'ye varan worldpuan fırsatını kaçırma!
+expect: type=IGNORE
+---
+package: com.whatsapp
+title: Ahmet
+text: Migros'tan 250 TL'lik bir şey aldım
+expect: type=IGNORE

@@ -1,0 +1,45 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gradle projesi var mı?
+        id: gradle
+        run: |
+          if [ -f gradlew ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-java@v4
+        if: steps.gradle.outputs.exists == 'true'
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: steps.gradle.outputs.exists == 'true'
+
+      - name: Parser testleri
+        if: steps.gradle.outputs.exists == 'true'
+        run: ./gradlew :parser:test
+
+      - name: Lint + birim testleri + derleme
+        if: steps.gradle.outputs.exists == 'true'
+        run: ./gradlew check assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        if: steps.gradle.outputs.exists == 'true'
+        with:
+          name: kese-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore

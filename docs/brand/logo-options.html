@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kese — Logo Seçenekleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; font-family:'Roboto',system-ui,sans-serif; background:#F7F8F4; color:#1C2622; }
+  header { padding:28px 32px 4px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  header p { margin:0; color:#5B6862; max-width:820px; line-height:1.5; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); gap:20px; padding:20px 32px 40px; }
+  .card { background:#fff; border:1px solid #E1E6DF; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:16px; }
+  .card h2 { margin:0; font-size:17px; }
+  .card p { margin:0; color:#5B6862; font-size:14px; line-height:1.5; }
+  .hero { display:flex; align-items:center; gap:16px; }
+  .hero img { width:120px; height:120px; border-radius:28px; }
+  .word { display:flex; align-items:center; gap:10px; }
+  .word img { width:40px; height:40px; border-radius:10px; }
+  .word span { font-weight:900; font-size:30px; letter-spacing:-.5px; color:#1C2622; }
+  .strip { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; padding:14px; border-radius:12px; }
+  .strip.light { background:#E9ECE6; }
+  .strip.dark { background:#1A1F1D; }
+  .strip img { display:block; }
+  .circle { border-radius:50%; }
+  .squircle { border-radius:30%; }
+  .lbl { font-size:11px; color:#8A958F; text-align:center; margin-top:4px; }
+  .strip.dark .lbl { color:#7D8A84; }
+  .rec { display:inline-block; font-size:12px; font-weight:700; color:#245C49; background:#DCEAE3; padding:3px 8px; border-radius:99px; }
+  /* sahte bildirim */
+  .notif { display:flex; gap:10px; align-items:center; background:#fff; border:1px solid #E1E6DF; border-radius:14px; padding:10px 12px; font-size:13px; }
+  .notif img { width:22px; height:22px; border-radius:50%; }
+  .notif b { display:block; }
+  .notif small { color:#5B6862; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kese — logo seçenekleri</h1>
+  <p>Üçü de Sakin Defter paletini kullanıyor: koyu yeşil zemin <b>#245C49</b>, krem simge <b>#F7F8F4</b>, kehribar nokta <b>#F0C46B</b>. Kehribar nokta üç seçenekte de ortak: uygulamada "yeni yakalandı / onay bekliyor" anlamına gelen renk, logoda da <i>otomatik yakalama</i> fikrini taşıyor.</p>
+</header>
+
+<div class="opts">
+  <div class="card" data-src="logo-a-kese.svg">
+    <h2>A · Kese <span class="rec">✓ Seçildi</span></h2>
+    <p>Adın birebir karşılığı: ağzı bağlı bir para kesesi ve köşesinde bildirim noktası. Küçük boyda da tanınır, "para + bildirim" fikrini tek bakışta anlatır.</p>
+  </div>
+  <div class="card" data-src="logo-b-monogram.svg">
+    <h2>B · K monogramı</h2>
+    <p>Kalın, yuvarlak uçlu bir K. Üst kolu bildirim noktasına uzanıyor. En sade ve en "marka" duran seçenek ama para fikrini doğrudan anlatmıyor.</p>
+  </div>
+  <div class="card" data-src="logo-c-defter.svg">
+    <h2>C · Defter</h2>
+    <p>Satırlı bir hesap defteri ve köşede bildirim noktası. "Sakin Defter" tasarım diline en yakın olanı ama başka not/finans uygulamalarına benzeme riski var.</p>
+  </div>
+</div>
+
+<script>
+  const SVGS = {"logo-a-kese.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 108 108\">\n  <rect width=\"108\" height=\"108\" fill=\"#245C49\"/>\n  <!-- kese kulakları -->\n  <path d=\"M45 37 C41 31 42 25 47 25 C50 25 52 28 54 31 C56 28 58 25 61 25 C66 25 67 31 63 37 Z\" fill=\"#F7F8F4\"/>\n  <!-- bağ -->\n  <rect x=\"43\" y=\"36\" width=\"22\" height=\"6\" rx=\"3\" fill=\"#DCEAE3\"/>\n  <!-- gövde -->\n  <path d=\"M47 42 C35 48 30 60 31 69 C32 79 42 84 54 84 C66 84 76 79 77 69 C78 60 73 48 61 42 Z\" fill=\"#F7F8F4\"/>\n  <!-- bildirim noktası -->\n  <circle cx=\"73\" cy=\"44\" r=\"9\" fill=\"#245C49\"/>\n  <circle cx=\"73\" cy=\"44\" r=\"6.5\" fill=\"#F0C46B\"/>\n</svg>\n", "logo-b-monogram.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 108 108\">\n  <rect width=\"108\" height=\"108\" fill=\"#245C49\"/>\n  <g stroke=\"#F7F8F4\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\">\n    <path d=\"M40 32 V76\"/>\n    <path d=\"M42 57 L66 76\"/>\n    <path d=\"M42 55 L58 41\"/>\n  </g>\n  <circle cx=\"67\" cy=\"34\" r=\"7.5\" fill=\"#F0C46B\"/>\n</svg>\n", "logo-c-defter.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 108 108\">\n  <rect width=\"108\" height=\"108\" fill=\"#245C49\"/>\n  <rect x=\"35\" y=\"29\" width=\"38\" height=\"50\" rx=\"7\" fill=\"#F7F8F4\"/>\n  <rect x=\"35\" y=\"29\" width=\"9\" height=\"50\" rx=\"4\" fill=\"#DCEAE3\"/>\n  <g stroke=\"#245C49\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n    <path d=\"M50 44 H65\"/>\n    <path d=\"M50 54 H65\"/>\n    <path d=\"M50 64 H59\"/>\n  </g>\n  <circle cx=\"72\" cy=\"31\" r=\"9\" fill=\"#245C49\"/>\n  <circle cx=\"72\" cy=\"31\" r=\"6.5\" fill=\"#F0C46B\"/>\n</svg>\n"};
+  const mono = s => s.replace(/#F7F8F4|#DCEAE3|#F0C46B/g,'@FG').replace(/#245C49/g,'#DCEAE3').replace(/@FG/g,'#245C49');
+  const uri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+  document.querySelectorAll('.card').forEach(card => {
+    const src = uri(SVGS[card.dataset.src]);
+    const msrc = uri(mono(SVGS[card.dataset.src]));
+    const html = `
+      <div class="hero"><img src="${src}" alt=""><div class="word"><img src="${src}" alt=""><span>kese</span></div></div>
+      <div class="strip light">
+        <div><img class="circle" src="${src}" width="72" height="72"><div class="lbl">yuvarlak</div></div>
+        <div><img class="squircle" src="${src}" width="72" height="72"><div class="lbl">squircle</div></div>
+        <div><img class="circle" src="${src}" width="48" height="48"><div class="lbl">48</div></div>
+        <div><img class="circle" src="${src}" width="32" height="32"><div class="lbl">32</div></div>
+        <div><img class="circle" src="${msrc}" width="72" height="72"><div class="lbl">temalı ikon</div></div>
+      </div>
+      <div class="strip dark">
+        <div><img class="circle" src="${src}" width="72" height="72"><div class="lbl">koyu</div></div>
+        <div><img class="squircle" src="${src}" width="72" height="72"><div class="lbl">squircle</div></div>
+        <div><img class="circle" src="${src}" width="48" height="48"><div class="lbl">48</div></div>
+        <div><img class="circle" src="${src}" width="24" height="24"><div class="lbl">24</div></div>
+      </div>
+      <div class="notif"><img src="${src}"><div><b>Kese · Migros −245,50 ₺</b><small>Market olarak Onay Kutusu'na eklendi</small></div></div>`;
+    card.insertAdjacentHTML('beforeend', html);
+  });
+</script>
+</body>
+</html>
