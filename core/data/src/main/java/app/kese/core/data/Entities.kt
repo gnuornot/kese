@@ -90,3 +90,46 @@ data class AccountWithBalance(
     @Embedded val account: AccountEntity,
     val balanceMinor: Long,
 )
+
+// ---- v2: otomatik yakalama ----
+
+enum class PendingStatus { PENDING, APPROVED, IGNORED }
+
+/** Banka bildiriminden yakalanan, onay bekleyen işlem. Onaylanana kadar bakiye ve toplamlara GİRMEZ. */
+@Entity(tableName = "pending_transactions", indices = [Index("status"), Index("postedAt")])
+data class PendingTransactionEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val type: TransactionType,
+    val amountMinor: Long,
+    val currency: String = "TRY",
+    /** Ayrıştırıcının çıkardığı ham işyeri adı (ör. "MIGROS"). */
+    val merchant: String?,
+    val cardLast4: String?,
+    val installments: Int? = null,
+    val bankName: String?,
+    val sourcePackage: String,
+    val postedAt: Long,
+    val suggestedAccountId: Long? = null,
+    val suggestedCategoryId: Long? = null,
+    val confidence: String,
+    val status: PendingStatus = PendingStatus.PENDING,
+    val approvedTransactionId: Long? = null,
+)
+
+/** "MIGROS" → Market gibi öğrenilmiş eşleme. */
+@Entity(tableName = "merchant_rules")
+data class MerchantRuleEntity(
+    @PrimaryKey val merchantKey: String,
+    val categoryId: Long,
+    val updatedAt: Long = System.currentTimeMillis(),
+)
+
+data class PendingWithDetails(
+    @Embedded val pending: PendingTransactionEntity,
+    val accountName: String?,
+    val categoryName: String?,
+    val categoryEmoji: String?,
+) {
+    /** Tek dokunuşla onaylanabilir mi? Hesap belli ve tutar TL olmalı. */
+    val isReady: Boolean get() = pending.suggestedAccountId != null && accountName != null && pending.currency == "TRY"
+}

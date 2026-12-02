@@ -1,20 +1,30 @@
 package app.kese.core.data
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [AccountEntity::class, CategoryEntity::class, TransactionEntity::class],
-    version = 1,
+    entities = [
+        AccountEntity::class,
+        CategoryEntity::class,
+        TransactionEntity::class,
+        PendingTransactionEntity::class,
+        MerchantRuleEntity::class,
+    ],
+    version = 2,
     exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class KeseDatabase : RoomDatabase() {
     abstract fun accountDao(): AccountDao
     abstract fun categoryDao(): CategoryDao
     abstract fun transactionDao(): TransactionDao
+    abstract fun pendingDao(): PendingDao
+    abstract fun merchantRuleDao(): MerchantRuleDao
 
     companion object {
         fun build(context: Context): KeseDatabase =

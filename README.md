@@ -6,7 +6,7 @@
 >
 > *A privacy-first Android money manager that auto-captures spending from Turkish bank notifications.*
 
-**Durum:** 🚧 Erken geliştirme. Tasarım (Sakin Defter) kesinleşti, bildirim ayrıştırıcısı ve uygulama iskeleti yazıldı. Henüz kullanılabilir bir sürüm yok.
+**Durum:** 🚧 Erken geliştirme (v0.2). Elle gelir/gider/transfer, hesaplar ve banka bildirimlerinden otomatik yakalama + Onay Kutusu çalışıyor. Banka formatları henüz gerçek bildirimlerle doğrulanmadı.
 
 ## Neden?
 
@@ -49,6 +49,22 @@ Mimari ve klasör yapısı: [docs/architecture.md](docs/architecture.md)
 | [docs/architecture.md](docs/architecture.md) | Modüller, veri akışı, klasör yapısı |
 | [docs/bank-notifications.md](docs/bank-notifications.md) | Banka bildirim formatları ve ayrıştırma stratejisi |
 | [docs/roadmap.md](docs/roadmap.md) | Sürüm planı |
+
+## Geliştirme
+
+```bash
+./gradlew check assembleDebug      # lint + testler + APK
+./gradlew :parser:test             # yalnızca bildirim ayrıştırıcısı
+```
+
+**Otomatik yakalamayı emülatörde denemek** (test sürümü `com.android.shell` bildirimlerini banka bildirimi sayar):
+
+```bash
+adb shell cmd notification allow_listener app.kese/app.kese.capture.KeseNotificationListener
+adb shell "cmd notification post -S bigtext -t 'Garanti BBVA' test1 \"1234 ile biten kartınızla MIGROS 245,50 TL harcama yaptınız.\""
+```
+
+Test sürümünde Onay Kutusu'ndaki **Test bildirimi ekle** düğmesi de aynı işi yapar.
 
 ## Katkı
 

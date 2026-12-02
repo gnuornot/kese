@@ -8,7 +8,7 @@ data class Bank(
 
 class BankRegistry(
     val banks: List<Bank>,
-    private val smsApps: Set<String>,
+    val smsApps: Set<String>,
 ) {
     private val byPackage: Map<String, Bank> = banks.flatMap { b -> b.packageNames.map { it to b } }.toMap()
 

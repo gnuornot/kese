@@ -9,16 +9,19 @@
 - [x] Açık / koyu tema
 
 ## v0.2 — Otomatik yakalama
-- [ ] Bildirim izni onboarding'i (Play açıklama kurallarına uygun)
-- [ ] `NotificationListenerService` + paket filtresi
-- [ ] Genel Türkçe ayrıştırıcı + ilk 3 banka
-- [ ] Onay Kutusu (onayla / düzenle / yok say / geri al)
-- [ ] Tekrar engeli
-- [ ] Kart son 4 hane → hesap eşleme
+- [x] Bildirim izni açıklaması (Onay Kutusu içinde, Play açıklama kurallarına uygun)
+- [ ] Ayrı ilk açılış (onboarding) akışı ve banka seçimi
+- [x] `NotificationListenerService` + paket filtresi
+- [x] Genel Türkçe ayrıştırıcı
+- [ ] Gerçek bildirimlerle ilk 3 bankanın doğrulanması
+- [x] Onay Kutusu (onayla / düzenle / yok say / geri al, kaydırma hareketleri)
+- [x] Tekrar engeli (aynı tutar + kart, ±3 dk)
+- [x] Kart son 4 hane → hesap eşleme
+- [x] İşyeri → kategori öğrenme (v0.3'ten öne alındı)
+- [x] Kese bildirimi + bildirimden "Onayla"
 
 ## v0.3 — Akıllı kurallar
 - [ ] İşyeri adı normalizasyonu
-- [ ] İşyeri → kategori öğrenme
 - [ ] "Bu bildirimi tanıt" ekranı (kullanıcı tanımlı şablon)
 - [ ] Desteklenen banka sayısını artırma
 
